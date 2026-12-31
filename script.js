@@ -74,11 +74,14 @@
   let playing = false;
   let index = 0;
 
-  const melody = [
-    523.25, 659.25, 783.99, 659.25,
-    587.33, 698.46, 880, 698.46,
-    523.25, 659.25, 783.99, 1046.5
-  ];
+const melody = [
+  523.25, 659.25, 783.99, 880,
+  783.99, 659.25, 587.33, 659.25,
+  698.46, 783.99, 880, 1046.5,
+  880, 783.99, 698.46, 659.25,
+  587.33, 523.25, 587.33, 659.25,
+  783.99, 880, 783.99, 523.25
+];
 
   function note() {
     if (!audio || !playing) return;
@@ -98,7 +101,7 @@
     overtone.frequency.setValueAtTime(freq * 2, now);
 
     gain.gain.setValueAtTime(.0001, now);
-    gain.gain.exponentialRampToValueAtTime(.045, now + .025);
+    gain.gain.exponentialRampToValueAtTime(.035, now+.12);
     gain.gain.exponentialRampToValueAtTime(.0001, now + 1.35);
 
     overtoneGain.gain.setValueAtTime(.0001, now);
@@ -138,7 +141,7 @@
       await audio.resume();
       playing = true;
       note();
-      timer = setInterval(note, 560);
+      timer = setInterval(note, 700);
 
       musicBtn.setAttribute("aria-pressed", "true");
       musicBtn.innerHTML = '♪ <span>Mute music</span>';
